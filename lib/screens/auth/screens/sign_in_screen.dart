@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_playground/auth/screens/sign_up_screen.dart';
-import 'package:flutter_playground/shared_widgets/close_keyboard_on_unfocus.dart';
+import 'package:flutter_playground/screens/auth/screens/sign_up_screen.dart';
+import 'package:flutter_playground/widgets/close_keyboard_on_unfocus.dart';
 import 'package:go_router/go_router.dart';
 
 class SignInScreen extends StatefulWidget {
