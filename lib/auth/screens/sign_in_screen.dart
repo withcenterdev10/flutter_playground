@@ -71,6 +71,10 @@ class _SignInScreen extends State<SignInScreen> {
                     child: Text("Submit"),
                   ),
                 ),
+                TextButton(
+                  onPressed: () {},
+                  child: Text("Dont have an account yet? Sign up instead"),
+                ),
               ],
             ),
           ),
