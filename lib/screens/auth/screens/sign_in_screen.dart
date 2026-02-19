@@ -3,11 +3,12 @@ import 'package:flutter_playground/screens/auth/screens/sign_up_screen.dart';
 import 'package:flutter_playground/screens/home/screens/home_screen.dart';
 import 'package:flutter_playground/services/user_services.dart';
 import 'package:flutter_playground/widgets/close_keyboard_on_unfocus.dart';
+import 'package:flutter_playground/widgets/form_submit_button.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
-
   static const routeName = "/sign_in";
   static void Function(BuildContext context) go = (context) =>
       context.go(routeName);
@@ -58,6 +59,8 @@ class _SignInScreen extends State<SignInScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isLoading = context.select<UserServices, bool>((p) => p.isLoading);
+
     return CloseKeyboardOnUnfocus(
       child: Scaffold(
         body: Form(
@@ -97,9 +100,9 @@ class _SignInScreen extends State<SignInScreen> {
                   const SizedBox(height: 10),
                   SizedBox(
                     width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: onSubmit,
-                      child: Text("Submit"),
+                    child: FormSubmitButton(
+                      isLoading: isLoading,
+                      onSubmit: onSubmit,
                     ),
                   ),
                   TextButton(
