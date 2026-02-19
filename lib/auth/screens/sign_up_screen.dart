@@ -1,14 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_playground/auth/screens/sign_in_screen.dart';
 import 'package:flutter_playground/shared_widgets/close_keyboard_on_unfocus.dart';
+import 'package:go_router/go_router.dart';
 
-class SignInScreen extends StatefulWidget {
-  const SignInScreen({super.key});
+class SignUpScreen extends StatefulWidget {
+  const SignUpScreen({super.key});
+
+  static const routeName = "/sign_up";
+  static void Function(BuildContext context) go = (context) =>
+      context.go(routeName);
+  static void Function(BuildContext context) push = (context) =>
+      context.push(routeName);
 
   @override
   State<StatefulWidget> createState() => _SignInScreen();
 }
 
-class _SignInScreen extends State<SignInScreen> {
+class _SignInScreen extends State<SignUpScreen> {
   final formKey = GlobalKey<FormState>();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
@@ -46,9 +54,10 @@ class _SignInScreen extends State<SignInScreen> {
                 children: [
                   const SizedBox(height: 50),
                   Text(
-                    "Name",
+                    "Sign Up",
                     style: Theme.of(context).textTheme.headlineMedium,
                   ),
+
                   TextFormField(
                     controller: emailController,
                     decoration: InputDecoration(label: Text("Name")),
@@ -58,10 +67,7 @@ class _SignInScreen extends State<SignInScreen> {
                           : null;
                     },
                   ),
-                  Text(
-                    "Sign Up",
-                    style: Theme.of(context).textTheme.headlineMedium,
-                  ),
+
                   TextFormField(
                     controller: emailController,
                     decoration: InputDecoration(label: Text("Email")),
@@ -91,7 +97,9 @@ class _SignInScreen extends State<SignInScreen> {
                   ),
 
                   TextButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      SignInScreen.go(context);
+                    },
                     child: Text("Already have an account? Sign in instead"),
                   ),
                 ],

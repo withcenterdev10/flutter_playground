@@ -1,8 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_playground/auth/screens/sign_up_screen.dart';
 import 'package:flutter_playground/shared_widgets/close_keyboard_on_unfocus.dart';
+import 'package:go_router/go_router.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
+
+  static const routeName = "/sign_in";
+  static void Function(BuildContext context) go = (context) =>
+      context.go(routeName);
+  static void Function(BuildContext context) push = (context) =>
+      context.push(routeName);
 
   @override
   State<StatefulWidget> createState() => _SignInScreen();
@@ -74,7 +82,9 @@ class _SignInScreen extends State<SignInScreen> {
                     ),
                   ),
                   TextButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      SignUpScreen.go(context);
+                    },
                     child: Text("Dont have an account yet? Sign up instead"),
                   ),
                 ],
