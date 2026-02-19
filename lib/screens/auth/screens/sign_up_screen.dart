@@ -37,7 +37,7 @@ class _SignInScreen extends State<SignUpScreen> {
       try {
         await UserServices().signUp(
           email: emailController.text,
-          password: emailController.text,
+          password: passwordController.text,
           name: nameController.text,
         );
 
