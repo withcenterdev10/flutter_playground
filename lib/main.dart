@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_playground/auth/screens/sign_in_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,16 +11,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
-      home: Scaffold(body: Center(child: const Demo())),
+      home: Scaffold(body: Center(child: const SignInScreen())),
     );
-  }
-}
-
-class Demo extends StatelessWidget {
-  const Demo({super.key});
-
-  @override
-  build(BuildContext context) {
-    return Text("Demo");
   }
 }
