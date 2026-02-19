@@ -44,7 +44,7 @@ class _SignInScreen extends State<SignInScreen> {
           HomeScreen.go(context);
           ScaffoldMessenger.of(
             context,
-          ).showSnackBar(SnackBar(content: Text("Sign up success")));
+          ).showSnackBar(SnackBar(content: Text("Welome")));
         }
       } catch (err) {
         if (mounted) {

@@ -41,7 +41,7 @@ class UserServices {
   Future<Map<String, dynamic>?> getUserViaEmail({required String email}) async {
     return supabase
         .from(userTable)
-        .select('id, name, nickname, email, gender, birthday')
+        .select('id, name, nickname, email, gender, birthday, password')
         .eq('email', email)
         .maybeSingle();
   }
