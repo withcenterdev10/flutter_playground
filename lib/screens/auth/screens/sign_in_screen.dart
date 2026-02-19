@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_playground/screens/auth/screens/sign_up_screen.dart';
+import 'package:flutter_playground/screens/home/screens/home_screen.dart';
+import 'package:flutter_playground/services/user_services.dart';
 import 'package:flutter_playground/widgets/close_keyboard_on_unfocus.dart';
 import 'package:go_router/go_router.dart';
 
@@ -28,10 +30,29 @@ class _SignInScreen extends State<SignInScreen> {
     passwordController.dispose();
   }
 
-  void onSubmit() {
+  Future<void> onSubmit() async {
     if (formKey.currentState!.validate()) {
-      print("Sign in: ${emailController.text}");
-      print("Sign in: ${passwordController.text}");
+      try {
+        await UserServices().signIn(
+          email: emailController.text,
+          password: emailController.text,
+        );
+
+        formKey.currentState!.reset();
+
+        if (mounted) {
+          HomeScreen.go(context);
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text("Sign up success")));
+        }
+      } catch (err) {
+        if (mounted) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(err.toString())));
+        }
+      }
     }
   }
 
