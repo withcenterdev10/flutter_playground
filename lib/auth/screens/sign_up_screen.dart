@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_playground/shared_widgets/close_keyboard_on_unfocus.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
@@ -31,65 +32,70 @@ class _SignInScreen extends State<SignInScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Form(
-        key: formKey,
-        child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: SingleChildScrollView(
-            keyboardDismissBehavior: .onDrag,
-            child: Column(
-              mainAxisSize: .min,
-              spacing: 6,
-              children: [
-                const SizedBox(height: 50),
-                Text("Name", style: Theme.of(context).textTheme.headlineMedium),
-                TextFormField(
-                  controller: emailController,
-                  decoration: InputDecoration(label: Text("Name")),
-                  validator: (value) {
-                    return (value != null && value.isEmpty)
-                        ? 'Name is required'
-                        : null;
-                  },
-                ),
-                Text(
-                  "Sign Up",
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
-                TextFormField(
-                  controller: emailController,
-                  decoration: InputDecoration(label: Text("Email")),
-                  validator: (value) {
-                    return (value != null && value.isEmpty)
-                        ? 'Email is required'
-                        : null;
-                  },
-                ),
-                TextFormField(
-                  obscureText: true,
-                  controller: passwordController,
-                  decoration: InputDecoration(label: Text("Password")),
-                  validator: (value) {
-                    return (value != null && value.isEmpty)
-                        ? 'Password is required'
-                        : null;
-                  },
-                ),
-                const SizedBox(height: 10),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: onSubmit,
-                    child: Text("Submit"),
+    return CloseKeyboardOnUnfocus(
+      child: Scaffold(
+        body: Form(
+          key: formKey,
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: SingleChildScrollView(
+              keyboardDismissBehavior: .onDrag,
+              child: Column(
+                mainAxisSize: .min,
+                spacing: 6,
+                children: [
+                  const SizedBox(height: 50),
+                  Text(
+                    "Name",
+                    style: Theme.of(context).textTheme.headlineMedium,
                   ),
-                ),
+                  TextFormField(
+                    controller: emailController,
+                    decoration: InputDecoration(label: Text("Name")),
+                    validator: (value) {
+                      return (value != null && value.isEmpty)
+                          ? 'Name is required'
+                          : null;
+                    },
+                  ),
+                  Text(
+                    "Sign Up",
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
+                  TextFormField(
+                    controller: emailController,
+                    decoration: InputDecoration(label: Text("Email")),
+                    validator: (value) {
+                      return (value != null && value.isEmpty)
+                          ? 'Email is required'
+                          : null;
+                    },
+                  ),
+                  TextFormField(
+                    obscureText: true,
+                    controller: passwordController,
+                    decoration: InputDecoration(label: Text("Password")),
+                    validator: (value) {
+                      return (value != null && value.isEmpty)
+                          ? 'Password is required'
+                          : null;
+                    },
+                  ),
+                  const SizedBox(height: 10),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: onSubmit,
+                      child: Text("Submit"),
+                    ),
+                  ),
 
-                TextButton(
-                  onPressed: () {},
-                  child: Text("Already have an account? Sign in instead"),
-                ),
-              ],
+                  TextButton(
+                    onPressed: () {},
+                    child: Text("Already have an account? Sign in instead"),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
